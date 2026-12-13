@@ -2,7 +2,7 @@
 
 A brand identity methodology that treats taste as data, not as a creative moat.
 
-Built from the methodology described by Joe Fogarty (Dark Square) in [constellations.app](https://constellations.app).
+Built from the methodology described by Joe, founder of Dark Square and creator of [constellations.app](https://constellations.app).
 Video reference: ["The last moat in AI is gone?"](https://www.youtube.com/watch?v=_fzxZ2YcVmw)
 
 ---
@@ -10,9 +10,9 @@ Video reference: ["The last moat in AI is gone?"](https://www.youtube.com/watch?
 ## The core argument
 
 > "Taste is just a data point. It's one person's hypothesis."
-> — Joe Fogarty
+> — Joe (Dark Square), in the video
 
-Everyone in the design community says taste is the last moat against AI. Fogarty disagrees: a single designer's opinion is an independent researcher with one data point. The moat is not in having better taste — it's in having a **system to collect, compare, and compress taste data from many people**.
+Everyone in the design community says taste is the last moat against AI. Joe disagrees: a single designer's opinion is an independent researcher with one data point. The moat is not in having better taste — it's in having a **system to collect, compare, and compress taste data from many people**.
 
 The key outputs of that system are:
 1. **Points of agreement** between participants — the safe foundation to build on
@@ -21,7 +21,7 @@ The key outputs of that system are:
 
 ---
 
-## Theoretical basis (from Joe's thesis, Savannah College of Art & Design, 2010)
+## Theoretical basis (from Joe's master's thesis in design, 2010)
 
 **Shannon's entropy/redundancy balance:**
 Every communication — visual or verbal — lives on a scale between redundancy (familiar elements that signal belonging) and entropy (unexpected elements that demand attention). Great design finds the sweet spot: redundant enough to look like it belongs, different enough to be worth noticing. Too much redundancy: invisible. Too much entropy: looks wrong.
@@ -111,12 +111,11 @@ The report goes to `datos/analisis-<name>-<model>-<date>.md` and includes:
 
 **Mood board:**
 
-Versión online (sin instalar nada): https://claude.ai/artifact/MegAvjxA9Mc1qbwXKcPPAy
-
-Online, votes are also saved in the artifact itself, so Claude can read them directly.
+Online version (nothing to install): https://claude.ai/artifact/MegAvjxA9Mc1qbwXKcPPAy
+Votes are also saved in the artifact itself, so Claude can read them directly — no file to send.
 
 Local version:
-1. Put 20 images in `moodboard/imagenes/` named `img-01.jpg` … `img-20.jpg`
+1. Put 20 images in `moodboard/imagenes/` named `img-01.jpg` … `img-20.jpg`, plus an optional `creditos.json`
 2. Open `moodboard/index.html` in a browser — no server, fully offline
 3. Enter your name
 4. 25 rounds load automatically, each with a different conceptual question
@@ -128,20 +127,37 @@ Local version:
 
 Images show only a number, never a file name, so the name can't steer the vote.
 
+**Choosing the images:**
+The images are not random stock. They come from the survey analysis:
+- ~13 from the brand's visual territory, searched with the analysis' visual keywords (for Jaganat: manuscripts, Devanagari calligraphy, palm-leaf manuscript, old library, letterpress type, candlelight, cloister light…)
+- ~7 contrast images from the anti-patterns (spa candles, beach yoga, healing crystals, mandala, colorful temple, corporate building, minimalist interior), so rounds like "which look like spa yoga?" have something to mark
+- Mixed in the grid so the contrast images aren't grouped together
+
+Source: [Openverse](https://openverse.org), filtered to CC0, public domain, CC BY and CC BY-SA (licenses that allow cropping). Every image's author, license and source go in `moodboard/imagenes/creditos.json`, shown in a collapsible list at the bottom of the page — CC BY requires attribution. The file also records which images are contrast images, for the analysis.
+
 ---
 
 ## What's not in this repo
 
 - `encuesta/respuestas/` — personal survey answers (gitignored)
 - `datos/` — analysis reports (gitignored)
-- `moodboard/imagenes/` — images (gitignored; each user sources their own)
+- `moodboard/imagenes/` — images and credits (gitignored; each user sources their own)
 
 Each user builds their own private data layer on top of the shared tooling.
 
 ---
 
+## Status
+
+- Step 1 (survey + analysis): done. `analizar.py` needs an `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` to run on its own.
+- Step 2 (mood board): done and tested in Chrome (voting, navigation, reload, export, phone layout).
+- Step 3 (integrated brief from survey + votes): not built yet. `analizar.py` does not read mood board votes.
+
+---
+
 ## Credits
 
-Methodology: [Joe Fogarty](https://www.linkedin.com/in/joefogarty/) / [Dark Square](https://darksquare.com) / [constellations.app](https://constellations.app)
-Theoretical basis: Claude Shannon (1948), Carol Pearson archetypes, semiotics (Peirce / Eco), Gestalt psychology
+Methodology: Joe / [Dark Square](https://darksquare.com) / [constellations.app](https://constellations.app)
+Theoretical basis, as cited in the video: Claude Shannon (1948), Carol Pearson / Jung archetypes, semiotics, Gestalt psychology
+Mood board images: Openverse contributors (see `creditos.json`)
 Built with Claude Code.

@@ -45,7 +45,7 @@ PREGUNTAS = {
     "21": "Si en 5 años todo va bien, ¿cómo es un día normal?",
 }
 
-PROMPT_SISTEMA = """Eres un consultor de marca usando la metodología Constellations (Joe Fogarty / Dark Square).
+PROMPT_SISTEMA = """Eres un consultor de marca usando la metodología Constellations (Joe / Dark Square).
 El método se basa en tres principios:
 1. El gusto es un dato, no un activo. Una sola opinión es una hipótesis; muchas son un patrón.
 2. Los acuerdos, desacuerdos y outliers entre participantes son la señal más valiosa del análisis.
