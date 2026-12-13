@@ -6,7 +6,7 @@
 <title>Constellations — Mood Board</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, sans-serif; background: #111; color: #eee; min-height: 100vh; }
+  body { font-family: system-ui, sans-serif; background: #111; color: #ddd; min-height: 100vh; }
 
   header {
     padding: 1.2rem 2rem;
@@ -19,7 +19,7 @@
     flex-wrap: wrap;
   }
   header h1 { font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; color: #fff; }
-  header p { font-size: 0.8rem; color: #666; max-width: 460px; }
+  header p { font-size: 0.8rem; color: #aaa; max-width: 460px; }
 
   /* barra de rondas */
   .rondas-bar {
@@ -28,17 +28,20 @@
     border-bottom: 1px solid #2a2a2a;
     display: flex;
     gap: 0.5rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     align-items: center;
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
   }
-  .rondas-bar .label { font-size: 0.75rem; color: #666; margin-right: 0.25rem; }
+  .rondas-bar .label { font-size: 0.75rem; color: #999; margin-right: 0.25rem; }
   .chip {
     padding: 0.3rem 0.8rem;
     border-radius: 20px;
     font-size: 0.78rem;
-    border: 1px solid #333;
+    border: 1px solid #444;
     background: #222;
-    color: #aaa;
+    color: #ccc;
     cursor: pointer;
     transition: all 0.15s;
     white-space: nowrap;
@@ -78,7 +81,7 @@
   }
   .pregunta-activa .ronda-num {
     font-size: 0.7rem;
-    color: #666;
+    color: #999;
     background: #2a2a2a;
     padding: 0.2rem 0.5rem;
     border-radius: 4px;
@@ -87,7 +90,7 @@
   .pregunta-activa input {
     background: transparent;
     border: none;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid #555;
     color: #fff;
     padding: 0.3rem 0;
     font-size: 1rem;
@@ -96,7 +99,7 @@
     min-width: 200px;
   }
   .pregunta-activa input:focus { outline: none; border-bottom-color: #fff; }
-  .pregunta-activa input::placeholder { color: #444; font-weight: 400; }
+  .pregunta-activa input::placeholder { color: #888; font-weight: 400; }
 
   /* instrucciones */
   .instrucciones {
@@ -104,7 +107,7 @@
     background: #161616;
     border-bottom: 1px solid #222;
     font-size: 0.78rem;
-    color: #666;
+    color: #999;
     display: flex;
     gap: 1.5rem;
     flex-wrap: wrap;
@@ -149,9 +152,9 @@
     position: absolute;
     bottom: 0; left: 0; right: 0;
     padding: 0.35rem 0.5rem;
-    background: rgba(0,0,0,0.65);
+    background: rgba(0,0,0,0.75);
     font-size: 0.68rem;
-    color: #bbb;
+    color: #ddd;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -197,8 +200,8 @@
     justify-content: space-between;
   }
   .stats { display: flex; gap: 1.25rem; font-size: 0.82rem; }
-  .stats span { color: #666; }
-  .stats strong { color: #eee; }
+  .stats span { color: #aaa; }
+  .stats strong { color: #fff; }
 
   button {
     padding: 0.5rem 1rem;
@@ -210,6 +213,8 @@
   }
   .btn-export { background: #22c55e; color: #000; }
   .btn-export:hover { background: #16a34a; }
+  .btn-next   { background: #3b82f6; color: #fff; }
+  .btn-next:hover   { background: #2563eb; }
   .btn-clear  { background: #2a2a2a; color: #888; }
   .btn-clear:hover  { background: #333; color: #eee; }
 
@@ -292,9 +297,10 @@
     <span style="color:#ef4444">✗ <strong id="stat-dislike">0</strong></span>
     <span>Sin votar: <strong id="stat-none">0</strong></span>
   </div>
-  <div style="display:flex; gap:0.6rem;">
-    <button class="btn-clear" onclick="limpiarRonda()">Limpiar esta ronda</button>
-    <button class="btn-export" onclick="exportarTodo()">Exportar todas las rondas →</button>
+  <div style="display:flex; gap:0.6rem; align-items:center;">
+    <button class="btn-clear" onclick="limpiarRonda()">Limpiar</button>
+    <button class="btn-next" onclick="nuevaRonda()">+ Nueva ronda →</button>
+    <button class="btn-export" onclick="exportarTodo()">Exportar todo ↓</button>
   </div>
 </footer>
 
@@ -324,8 +330,36 @@ function crearRondaVacia(pregunta = '') {
   return { pregunta, votos };
 }
 
+const PREGUNTAS_RONDA = [
+  '¿Cuál de estas imágenes representa mejor tu marca?',
+  '¿Cuáles comunican confianza y autoridad?',
+  '¿Cuáles parecen comerciales o genéricas?',
+  '¿Cuáles encajan con tu audiencia ideal?',
+  '¿Cuáles se parecen a tu competencia?',
+  '¿Cuáles comunican rigor intelectual?',
+  '¿Cuáles se ven auténticas, no fabricadas?',
+  '¿Cuáles transmiten calidez humana?',
+  '¿Cuáles parecen superficiales o vacías?',
+  '¿Cuáles reflejan tradición o historia?',
+  '¿Cuáles parecen modernas o contemporáneas?',
+  '¿Cuáles generan distancia o frialdad?',
+  '¿Cuáles invitan a leer más o profundizar?',
+  '¿Cuáles parecen espirituales sin ser esotéricas?',
+  '¿Cuáles encajan en un libro serio?',
+  '¿Cuáles encajan en una web de bienestar genérico?',
+  '¿Cuáles hablan de conocimiento vivido, no teórico?',
+  '¿Cuáles producen respeto inmediato?',
+  '¿Cuáles producen desconfianza o rechazo?',
+  '¿Cuáles encajan con alguien de 50 años inteligente?',
+  '¿Cuáles se ven independientes de cualquier institución?',
+  '¿Cuáles parecen de un maestro, no de un influencer?',
+  '¿Cuáles reflejan lo que NO quieres ser?',
+  '¿Cuáles podrían ser la portada de tu próximo libro?',
+  '¿Cuáles encajan con la frase "42 años de experiencia"?',
+];
+
 function init() {
-  rondas = [crearRondaVacia()];
+  rondas = PREGUNTAS_RONDA.map(p => crearRondaVacia(p));
   rondaActual = 0;
   renderChips();
   renderPregunta();
@@ -335,6 +369,7 @@ function init() {
 // ─── rondas ───────────────────────────────────────────────────────────────────
 
 function nuevaRonda() {
+  if (rondas.length >= 25) { alert('Máximo 25 rondas.'); return; }
   rondas.push(crearRondaVacia());
   rondaActual = rondas.length - 1;
   renderChips();
@@ -387,7 +422,9 @@ function renderChips() {
 }
 
 function renderPregunta() {
-  document.getElementById('pregunta').value = rondas[rondaActual].pregunta;
+  const input = document.getElementById('pregunta');
+  input.value = rondas[rondaActual].pregunta;
+  input.placeholder = `Pregunta de la Ronda ${rondaActual + 1}…`;
   document.getElementById('ronda-num').textContent = `Ronda ${rondaActual + 1}`;
 }
 

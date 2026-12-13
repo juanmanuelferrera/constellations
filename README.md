@@ -110,13 +110,18 @@ The report goes to `datos/analisis-<name>-<model>-<date>.md` and includes:
 - What to resolve before designing
 
 **Mood board:**
+
+Versión online (sin instalar nada): https://claude.ai/artifact/MegAvjxA9Mc1qbwXKcPPAy
+
+Versión local:
 1. Put images in `moodboard/imagenes/` (JPG, PNG, WEBP)
 2. Open `moodboard/index.html` in a browser — no server, fully offline
 3. Enter your name
-4. Create multiple rounds with different conceptual questions (from the analysis output)
+4. 25 rounds load automatically, each with a different conceptual question
 5. Vote each image per round (click once = like, twice = dislike, three times = neutral)
-6. Export → saves all rounds in one JSON file
-7. Each participant exports their own file; compare results across participants
+6. Click "+ Nueva ronda →" to advance to the next round
+7. At the end click "Exportar todo ↓" → saves all rounds in one JSON file
+8. Each participant exports their own file; compare results across participants
 
 ---
 
