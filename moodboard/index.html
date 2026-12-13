@@ -157,6 +157,11 @@
     .btn { padding: 0.45rem 0.7rem; }
   }
 
+  #creditos { margin: 0 2rem 1.5rem; font-size: 0.75rem; color: #aaa; }
+  #creditos summary { cursor: pointer; color: #ccc; }
+  #creditos ol { margin: 0.6rem 0 0 1.4rem; line-height: 1.6; }
+  #creditos a { color: #9ec5ff; }
+
   #resultado {
     display: none;
     margin: 0 2rem 1.5rem;
@@ -207,6 +212,11 @@
   <input type="file" id="fileInput" accept="image/*" multiple>
   📂 Añadir más imágenes (clic o arrastrar). Las imágenes añadidas no se guardan entre visitas.
 </div>
+
+<details id="creditos" hidden>
+  <summary>Créditos de las imágenes</summary>
+  <ol id="creditos-lista"></ol>
+</details>
 
 <div id="resultado">
   <h2 id="resultado-titulo"></h2>
@@ -266,7 +276,7 @@ const PREGUNTAS_RONDA = [
 ];
 
 const MAX_RONDAS = 40;
-const CLAVE_LOCAL = 'constellations-moodboard-v2';
+const CLAVE_LOCAL = 'constellations-moodboard-v3';
 
 let imagenes = IMAGENES_BASE.slice();
 let estado = estadoInicial();
@@ -598,11 +608,42 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft')  irARonda(rondaActual - 1);
 });
 
+async function cargarCreditos() {
+  try {
+    const r = await fetch('imagenes/creditos.json');
+    if (!r.ok) return;
+    const lista = await r.json();
+    const ol = $('creditos-lista');
+    lista.forEach(c => {
+      const li = document.createElement('li');
+      li.append(`${c.autor} · `);
+      if (typeof c.licencia_url === 'string' && c.licencia_url.startsWith('https://')) {
+        const a = document.createElement('a');
+        a.href = c.licencia_url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = c.licencia;
+        li.append(a);
+      } else {
+        li.append(c.licencia);
+      }
+      if (typeof c.fuente === 'string' && c.fuente.startsWith('https://')) {
+        li.append(' · ');
+        const a = document.createElement('a');
+        a.href = c.fuente; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'fuente';
+        li.append(a);
+      }
+      ol.appendChild(li);
+    });
+    $('creditos').hidden = false;
+  } catch (e) {}
+}
+
 window.addEventListener('resize', () => ajustarAltura($('pregunta')));
 
 cargarLocal();
 render();
 conectarDb();
+cargarCreditos();
 </script>
 </body>
 </html>
