@@ -9,7 +9,7 @@
   body { font-family: system-ui, sans-serif; background: #111; color: #eee; min-height: 100vh; }
 
   header {
-    padding: 1.5rem 2rem;
+    padding: 1.2rem 2rem;
     background: #1a1a1a;
     border-bottom: 1px solid #333;
     display: flex;
@@ -18,69 +18,125 @@
     gap: 1rem;
     flex-wrap: wrap;
   }
-  header h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.05em; color: #fff; }
-  header p { font-size: 0.85rem; color: #888; max-width: 500px; }
+  header h1 { font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; color: #fff; }
+  header p { font-size: 0.8rem; color: #666; max-width: 460px; }
 
-  .instrucciones {
-    padding: 1rem 2rem;
-    background: #161616;
-    border-bottom: 1px solid #2a2a2a;
-    font-size: 0.85rem;
-    color: #aaa;
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .instrucciones span { display: flex; align-items: center; gap: 0.5rem; }
-  .dot-g { width: 14px; height: 14px; border-radius: 50%; background: #22c55e; display: inline-block; }
-  .dot-r { width: 14px; height: 14px; border-radius: 50%; background: #ef4444; display: inline-block; }
-  .dot-n { width: 14px; height: 14px; border-radius: 50%; background: #555; display: inline-block; }
-
-  .pregunta-bar {
+  /* barra de rondas */
+  .rondas-bar {
     padding: 0.75rem 2rem;
-    background: #1e1e1e;
+    background: #161616;
     border-bottom: 1px solid #2a2a2a;
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
     align-items: center;
   }
-  .pregunta-bar label { font-size: 0.8rem; color: #888; }
-  .pregunta-bar input {
+  .rondas-bar .label { font-size: 0.75rem; color: #666; margin-right: 0.25rem; }
+  .chip {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    border: 1px solid #333;
+    background: #222;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip:hover { border-color: #555; color: #eee; }
+  .chip.activa { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+  .chip-add {
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    border: 1px dashed #444;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+  }
+  .chip-add:hover { border-color: #888; color: #aaa; }
+  .chip-del {
+    display: inline-block;
+    margin-left: 0.3rem;
+    color: #666;
+    font-size: 0.7rem;
+  }
+  .chip-del:hover { color: #ef4444; }
+
+  /* pregunta activa */
+  .pregunta-activa {
+    padding: 1rem 2rem;
+    background: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .pregunta-activa .ronda-num {
+    font-size: 0.7rem;
+    color: #666;
     background: #2a2a2a;
-    border: 1px solid #444;
-    color: #eee;
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .pregunta-activa input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    padding: 0.3rem 0;
+    font-size: 1rem;
+    font-weight: 500;
     flex: 1;
     min-width: 200px;
-    max-width: 500px;
   }
-  .pregunta-bar input:focus { outline: none; border-color: #666; }
+  .pregunta-activa input:focus { outline: none; border-bottom-color: #fff; }
+  .pregunta-activa input::placeholder { color: #444; font-weight: 400; }
+
+  /* instrucciones */
+  .instrucciones {
+    padding: 0.6rem 2rem;
+    background: #161616;
+    border-bottom: 1px solid #222;
+    font-size: 0.78rem;
+    color: #666;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .instrucciones span { display: flex; align-items: center; gap: 0.4rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-g { background: #22c55e; }
+  .dot-r { background: #ef4444; }
+  .dot-n { background: #444; }
 
   #grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1rem;
-    padding: 1.5rem 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    padding: 1.25rem 2rem;
   }
 
   .card {
     position: relative;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
     cursor: pointer;
     background: #1e1e1e;
     border: 2px solid transparent;
-    transition: border-color 0.15s, transform 0.1s;
+    transition: border-color 0.12s, transform 0.1s;
     aspect-ratio: 1;
     user-select: none;
   }
   .card:hover { transform: scale(1.02); }
-  .card.like   { border-color: #22c55e; }
-  .card.dislike{ border-color: #ef4444; }
+  .card.like    { border-color: #22c55e; }
+  .card.dislike { border-color: #ef4444; }
 
   .card img {
     width: 100%; height: 100%;
@@ -92,10 +148,10 @@
   .card-label {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    padding: 0.4rem 0.6rem;
-    background: rgba(0,0,0,0.7);
-    font-size: 0.72rem;
-    color: #ccc;
+    padding: 0.35rem 0.5rem;
+    background: rgba(0,0,0,0.65);
+    font-size: 0.68rem;
+    color: #bbb;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -103,34 +159,35 @@
 
   .badge {
     position: absolute;
-    top: 8px; right: 8px;
-    width: 28px; height: 28px;
+    top: 7px; right: 7px;
+    width: 24px; height: 24px;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
     opacity: 0;
-    transition: opacity 0.15s;
+    transition: opacity 0.12s;
   }
-  .card.like   .badge { background: #22c55e; opacity: 1; }
-  .card.dislike .badge { background: #ef4444; opacity: 1; }
+  .card.like   .badge { background: #22c55e; color: #000; opacity: 1; }
+  .card.dislike .badge { background: #ef4444; color: #fff; opacity: 1; }
 
   /* drop zone */
   #dropzone {
-    margin: 0 2rem 1rem;
-    border: 2px dashed #333;
-    border-radius: 10px;
-    padding: 2rem;
+    margin: 0 2rem 0.75rem;
+    border: 2px dashed #2a2a2a;
+    border-radius: 8px;
+    padding: 1.25rem;
     text-align: center;
-    color: #555;
-    font-size: 0.85rem;
+    color: #444;
+    font-size: 0.8rem;
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s;
   }
-  #dropzone:hover, #dropzone.dragover { border-color: #666; color: #aaa; }
+  #dropzone:hover, #dropzone.dragover { border-color: #555; color: #888; }
   #dropzone input { display: none; }
 
   footer {
-    padding: 1.5rem 2rem;
+    padding: 1.2rem 2rem;
     background: #1a1a1a;
     border-top: 1px solid #333;
     display: flex;
@@ -139,51 +196,49 @@
     align-items: center;
     justify-content: space-between;
   }
-  .stats { display: flex; gap: 1.5rem; font-size: 0.85rem; }
-  .stats span { color: #888; }
+  .stats { display: flex; gap: 1.25rem; font-size: 0.82rem; }
+  .stats span { color: #666; }
   .stats strong { color: #eee; }
 
   button {
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    border-radius: 7px;
     border: none;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
   }
   .btn-export { background: #22c55e; color: #000; }
   .btn-export:hover { background: #16a34a; }
-  .btn-clear { background: #2a2a2a; color: #aaa; }
-  .btn-clear:hover { background: #333; color: #eee; }
+  .btn-clear  { background: #2a2a2a; color: #888; }
+  .btn-clear:hover  { background: #333; color: #eee; }
 
-  /* panel de resultados */
   #resultado {
     display: none;
     margin: 0 2rem 2rem;
     background: #1a1a1a;
-    border-radius: 10px;
-    padding: 1.5rem;
+    border-radius: 8px;
+    padding: 1.25rem;
     border: 1px solid #333;
   }
-  #resultado h2 { font-size: 1rem; margin-bottom: 1rem; color: #fff; }
+  #resultado h2 { font-size: 0.9rem; margin-bottom: 0.75rem; color: #fff; }
   #resultado pre {
     background: #111;
     padding: 1rem;
     border-radius: 6px;
-    font-size: 0.75rem;
-    color: #aaa;
+    font-size: 0.7rem;
+    color: #888;
     overflow-x: auto;
     white-space: pre-wrap;
+    max-height: 300px;
   }
 
   .empty-state {
     grid-column: 1/-1;
     text-align: center;
-    padding: 4rem 2rem;
-    color: #444;
+    padding: 3rem 2rem;
+    color: #333;
   }
-  .empty-state p { margin-bottom: 0.5rem; }
-  .empty-state .hint { font-size: 0.8rem; color: #333; }
 </style>
 </head>
 <body>
@@ -191,174 +246,268 @@
 <header>
   <div>
     <h1>✦ Constellations — Mood Board</h1>
-    <p>Haz clic en cada imagen: una vez = ✓ me gusta (verde), dos veces = ✗ no me gusta (rojo), tres veces = neutral.</p>
+    <p>Mismas imágenes, distintas preguntas. Cada ronda captura qué territorio visual asocias con un concepto.</p>
+  </div>
+  <div style="font-size:0.75rem; color:#444;">
+    <strong style="color:#666">Participante:</strong>
+    <input id="participante" type="text" placeholder="Tu nombre"
+      style="background:#222; border:1px solid #333; color:#eee; padding:0.3rem 0.6rem; border-radius:5px; font-size:0.8rem; width:130px; margin-left:0.4rem;">
   </div>
 </header>
 
-<div class="instrucciones">
-  <span><span class="dot-g"></span> Me gusta</span>
-  <span><span class="dot-r"></span> No me gusta</span>
-  <span><span class="dot-n"></span> Sin votar</span>
-  <span style="margin-left:auto; color:#555;">Arrastra imágenes o haz clic abajo para añadirlas ↓</span>
+<!-- rondas -->
+<div class="rondas-bar">
+  <span class="label">Rondas:</span>
+  <div id="chips"></div>
+  <button class="chip-add" onclick="nuevaRonda()">+ Nueva ronda</button>
 </div>
 
-<div class="pregunta-bar">
-  <label>Pregunta / concepto que estás testeando:</label>
-  <input type="text" id="pregunta" placeholder='Ej: "¿Qué imagen representa mejor a Vedalearn?"  o  "¿Qué te parece edgy?"'>
+<!-- pregunta de la ronda activa -->
+<div class="pregunta-activa">
+  <span class="ronda-num" id="ronda-num">Ronda 1</span>
+  <input id="pregunta" type="text"
+    placeholder='¿Cuál de estas imágenes comunica mejor tu concepto de marca?'
+    oninput="actualizarNombreRonda()">
+</div>
+
+<div class="instrucciones">
+  <span><span class="dot dot-g"></span> Me gusta / sí responde a la pregunta</span>
+  <span><span class="dot dot-r"></span> No me gusta / no responde</span>
+  <span><span class="dot dot-n"></span> Sin votar (3er clic = neutro)</span>
+  <span style="margin-left:auto; color:#333; font-size:0.72rem;">Los votos de cada ronda se guardan por separado</span>
 </div>
 
 <div id="dropzone" onclick="document.getElementById('fileInput').click()">
   <input type="file" id="fileInput" accept="image/*" multiple onchange="cargarArchivos(this.files)">
-  <p>📂 Haz clic aquí o arrastra imágenes para añadirlas al tablero</p>
-  <p class="hint">JPG, PNG, WEBP — las imágenes no se suben a ningún servidor, todo es local</p>
+  📂 Haz clic o arrastra imágenes para añadirlas — funciona offline, nada se sube a ningún servidor
 </div>
 
-<div id="grid">
-  <div class="empty-state">
-    <p>El tablero está vacío.</p>
-    <p class="hint">Añade imágenes usando el área de arriba para empezar a votar.</p>
-  </div>
-</div>
-
+<div id="grid"></div>
 <div id="resultado"></div>
 
 <footer>
   <div class="stats">
     <span>Total: <strong id="stat-total">0</strong></span>
-    <span>✓ Gusta: <strong id="stat-like" style="color:#22c55e">0</strong></span>
-    <span>✗ No gusta: <strong id="stat-dislike" style="color:#ef4444">0</strong></span>
+    <span style="color:#22c55e">✓ <strong id="stat-like">0</strong></span>
+    <span style="color:#ef4444">✗ <strong id="stat-dislike">0</strong></span>
     <span>Sin votar: <strong id="stat-none">0</strong></span>
   </div>
-  <div style="display:flex; gap:0.75rem;">
-    <button class="btn-clear" onclick="limpiarVotos()">Limpiar votos</button>
-    <button class="btn-export" onclick="exportar()">Exportar resultados →</button>
+  <div style="display:flex; gap:0.6rem;">
+    <button class="btn-clear" onclick="limpiarRonda()">Limpiar esta ronda</button>
+    <button class="btn-export" onclick="exportarTodo()">Exportar todas las rondas →</button>
   </div>
 </footer>
 
 <script>
-  // imágenes precargadas desde imagenes/
-  const PRECARGADAS = [
-    "01-templo.jpg","02-manuscrito.jpg","03-minimalista.jpg",
-    "04-naranja-india.jpg","05-meditacion.jpg","06-geometria.jpg",
-    "07-biblioteca.jpg","08-naturaleza.jpg","09-dorado.jpg",
-    "10-oscuro.jpg","11-tipografia.jpg","12-flor.jpg",
-    "13-piedra.jpg","14-festivo.jpg","15-tierra.jpg",
-    "16-talla.jpg","17-zen.jpg","18-libro.jpg",
-    "19-luz.jpg","20-patron.jpg"
-  ];
+// ─── estado ───────────────────────────────────────────────────────────────────
 
-  // estado: { filename, estado: 'none'|'like'|'dislike', src }
-  let imagenes = PRECARGADAS.map(f => ({ filename: f, estado: 'none', src: 'imagenes/' + f }));
+const PRECARGADAS = [
+  "01-templo.jpg","02-manuscrito.jpg","03-minimalista.jpg",
+  "04-naranja-india.jpg","05-meditacion.jpg","06-geometria.jpg",
+  "07-biblioteca.jpg","08-naturaleza.jpg","09-dorado.jpg",
+  "10-oscuro.jpg","11-tipografia.jpg","12-flor.jpg",
+  "13-piedra.jpg","14-festivo.jpg","15-tierra.jpg",
+  "16-talla.jpg","17-zen.jpg","18-libro.jpg",
+  "19-luz.jpg","20-patron.jpg"
+];
 
-  const grid = document.getElementById('grid');
-  const dropzone = document.getElementById('dropzone');
+// lista de imágenes: { filename, src }
+let imagenes = PRECARGADAS.map(f => ({ filename: f, src: 'imagenes/' + f }));
 
-  // cargar imágenes precargadas al arrancar
+// rondas: [{ pregunta, votos: { filename: 'like'|'dislike'|'none' } }]
+let rondas = [];
+let rondaActual = 0;
+
+function crearRondaVacia(pregunta = '') {
+  const votos = {};
+  imagenes.forEach(img => votos[img.filename] = 'none');
+  return { pregunta, votos };
+}
+
+function init() {
+  rondas = [crearRondaVacia()];
+  rondaActual = 0;
+  renderChips();
+  renderPregunta();
   renderGrid();
+}
 
-  // drag & drop en el dropzone
-  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
-  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-  dropzone.addEventListener('drop', e => {
-    e.preventDefault();
-    dropzone.classList.remove('dragover');
-    cargarArchivos(e.dataTransfer.files);
-  });
+// ─── rondas ───────────────────────────────────────────────────────────────────
 
-  function cargarArchivos(files) {
-    Array.from(files).forEach(file => {
-      if (!file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        imagenes.push({ filename: file.name, estado: 'none', src: e.target.result });
-        renderGrid();
-      };
-      reader.readAsDataURL(file);
-    });
-  }
+function nuevaRonda() {
+  rondas.push(crearRondaVacia());
+  rondaActual = rondas.length - 1;
+  renderChips();
+  renderPregunta();
+  renderGrid();
+  document.getElementById('pregunta').focus();
+}
 
-  function renderGrid() {
-    if (imagenes.length === 0) {
-      grid.innerHTML = `<div class="empty-state"><p>El tablero está vacío.</p><p class="hint">Añade imágenes usando el área de arriba.</p></div>`;
-      actualizarStats();
-      return;
+function irARonda(i) {
+  rondaActual = i;
+  renderChips();
+  renderPregunta();
+  renderGrid();
+}
+
+function borrarRonda(i, e) {
+  e.stopPropagation();
+  if (rondas.length === 1) return;
+  rondas.splice(i, 1);
+  if (rondaActual >= rondas.length) rondaActual = rondas.length - 1;
+  renderChips();
+  renderPregunta();
+  renderGrid();
+}
+
+function actualizarNombreRonda() {
+  rondas[rondaActual].pregunta = document.getElementById('pregunta').value;
+  renderChips();
+}
+
+function renderChips() {
+  const container = document.getElementById('chips');
+  container.innerHTML = '';
+  rondas.forEach((r, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'chip' + (i === rondaActual ? ' activa' : '');
+    const label = r.pregunta || `Ronda ${i + 1}`;
+    chip.title = label;
+    chip.innerHTML = label.length > 28 ? label.slice(0, 26) + '…' : label;
+    if (rondas.length > 1) {
+      const del = document.createElement('span');
+      del.className = 'chip-del';
+      del.textContent = '×';
+      del.onclick = (e) => borrarRonda(i, e);
+      chip.appendChild(del);
     }
-    grid.innerHTML = '';
-    imagenes.forEach((img, i) => {
-      const card = document.createElement('div');
-      card.className = 'card' + (img.estado !== 'none' ? ' ' + img.estado : '');
-      card.innerHTML = `
-        <img src="${img.src}" alt="${img.filename}" loading="lazy">
-        <div class="card-label">${img.filename}</div>
-        <div class="badge">${img.estado === 'like' ? '✓' : img.estado === 'dislike' ? '✗' : ''}</div>
-      `;
-      card.addEventListener('click', () => votar(i));
-      grid.appendChild(card);
-    });
-    actualizarStats();
-  }
+    chip.onclick = () => irARonda(i);
+    container.appendChild(chip);
+  });
+}
 
-  function votar(i) {
-    const ciclo = { none: 'like', like: 'dislike', dislike: 'none' };
-    imagenes[i].estado = ciclo[imagenes[i].estado];
-    renderGrid();
-  }
+function renderPregunta() {
+  document.getElementById('pregunta').value = rondas[rondaActual].pregunta;
+  document.getElementById('ronda-num').textContent = `Ronda ${rondaActual + 1}`;
+}
 
-  function actualizarStats() {
-    document.getElementById('stat-total').textContent = imagenes.length;
-    document.getElementById('stat-like').textContent = imagenes.filter(x => x.estado === 'like').length;
-    document.getElementById('stat-dislike').textContent = imagenes.filter(x => x.estado === 'dislike').length;
-    document.getElementById('stat-none').textContent = imagenes.filter(x => x.estado === 'none').length;
-  }
+// ─── imágenes ─────────────────────────────────────────────────────────────────
 
-  function limpiarVotos() {
-    imagenes.forEach(img => img.estado = 'none');
-    renderGrid();
-  }
-
-  function exportar() {
-    const pregunta = document.getElementById('pregunta').value.trim();
-    const resultado = {
-      pregunta: pregunta || '(sin pregunta definida)',
-      fecha: new Date().toISOString().slice(0, 10),
-      participante: prompt('Tu nombre (para identificar este voto):', 'Jaganat') || 'anónimo',
-      resumen: {
-        total: imagenes.length,
-        gusta: imagenes.filter(x => x.estado === 'like').length,
-        no_gusta: imagenes.filter(x => x.estado === 'dislike').length,
-        sin_votar: imagenes.filter(x => x.estado === 'none').length,
-      },
-      votos: imagenes.map(img => ({
-        imagen: img.filename,
-        voto: img.estado
-      }))
+function cargarArchivos(files) {
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const nueva = { filename: file.name, src: e.target.result };
+      imagenes.push(nueva);
+      // añadir a todas las rondas existentes
+      rondas.forEach(r => r.votos[file.name] = 'none');
+      renderGrid();
     };
+    reader.readAsDataURL(file);
+  });
+}
 
-    // mostrar en pantalla
-    const div = document.getElementById('resultado');
-    div.style.display = 'block';
-    div.innerHTML = `
-      <h2>Resultados — "${resultado.pregunta}"</h2>
-      <pre>${JSON.stringify(resultado, null, 2)}</pre>
-      <button class="btn-export" style="margin-top:1rem" onclick="descargarJSON()">⬇ Descargar JSON</button>
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  if (imagenes.length === 0) {
+    grid.innerHTML = `<div class="empty-state">Añade imágenes usando el área de arriba para empezar.</div>`;
+    actualizarStats();
+    return;
+  }
+  const votos = rondas[rondaActual].votos;
+  grid.innerHTML = '';
+  imagenes.forEach(img => {
+    const estado = votos[img.filename] || 'none';
+    const card = document.createElement('div');
+    card.className = 'card' + (estado !== 'none' ? ' ' + estado : '');
+    card.innerHTML = `
+      <img src="${img.src}" alt="${img.filename}" loading="lazy">
+      <div class="card-label">${img.filename}</div>
+      <div class="badge">${estado === 'like' ? '✓' : estado === 'dislike' ? '✗' : ''}</div>
     `;
-    div.scrollIntoView({ behavior: 'smooth' });
+    card.onclick = () => votar(img.filename);
+    grid.appendChild(card);
+  });
+  actualizarStats();
+}
 
-    // guardar para descarga
-    window._ultimoResultado = resultado;
-  }
+function votar(filename) {
+  const ciclo = { none: 'like', like: 'dislike', dislike: 'none' };
+  const votos = rondas[rondaActual].votos;
+  votos[filename] = ciclo[votos[filename] || 'none'];
+  renderGrid();
+}
 
-  function descargarJSON() {
-    const data = window._ultimoResultado;
-    if (!data) return;
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `voto-${data.participante}-${data.fecha}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+function actualizarStats() {
+  const votos = Object.values(rondas[rondaActual].votos);
+  document.getElementById('stat-total').textContent   = imagenes.length;
+  document.getElementById('stat-like').textContent    = votos.filter(v => v === 'like').length;
+  document.getElementById('stat-dislike').textContent = votos.filter(v => v === 'dislike').length;
+  document.getElementById('stat-none').textContent    = votos.filter(v => v === 'none').length;
+}
+
+function limpiarRonda() {
+  imagenes.forEach(img => rondas[rondaActual].votos[img.filename] = 'none');
+  renderGrid();
+}
+
+// ─── exportar ─────────────────────────────────────────────────────────────────
+
+function exportarTodo() {
+  const participante = document.getElementById('participante').value.trim() ||
+    prompt('Tu nombre (para identificar este voto):', 'Participante') || 'anónimo';
+
+  const datos = {
+    participante,
+    fecha: new Date().toISOString().slice(0, 10),
+    rondas: rondas.map((r, i) => ({
+      numero: i + 1,
+      pregunta: r.pregunta || `(Ronda ${i + 1} sin título)`,
+      resumen: {
+        gusta:    imagenes.filter(img => r.votos[img.filename] === 'like').length,
+        no_gusta: imagenes.filter(img => r.votos[img.filename] === 'dislike').length,
+        sin_votar: imagenes.filter(img => (r.votos[img.filename] || 'none') === 'none').length,
+      },
+      gustaron:    imagenes.filter(img => r.votos[img.filename] === 'like').map(img => img.filename),
+      no_gustaron: imagenes.filter(img => r.votos[img.filename] === 'dislike').map(img => img.filename),
+    }))
+  };
+
+  const div = document.getElementById('resultado');
+  div.style.display = 'block';
+  div.innerHTML = `
+    <h2>Resultados — ${participante} — ${datos.fecha}</h2>
+    <pre>${JSON.stringify(datos, null, 2)}</pre>
+    <button class="btn-export" style="margin-top:0.75rem" onclick="descargarJSON()">⬇ Descargar JSON</button>
+  `;
+  div.scrollIntoView({ behavior: 'smooth' });
+  window._exportData = datos;
+}
+
+function descargarJSON() {
+  const data = window._exportData;
+  if (!data) return;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `voto-${data.participante}-${data.fecha}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// drag & drop
+const dropzone = document.getElementById('dropzone');
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  cargarArchivos(e.dataTransfer.files);
+});
+
+init();
 </script>
 </body>
 </html>

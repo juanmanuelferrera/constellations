@@ -45,43 +45,81 @@ PREGUNTAS = {
     "21": "Si en 5 años todo va bien, ¿cómo es un día normal?",
 }
 
-PROMPT_SISTEMA = """Eres un consultor de marca y estrategia con experiencia en semiótica,
-psicología de audiencias y diseño de identidad. Recibes respuestas a una encuesta
-de identidad de marca y produces un análisis estructurado y accionable.
-Sé directo, sin relleno. Cada sección debe traducirse en decisiones concretas."""
+PROMPT_SISTEMA = """Eres un consultor de marca usando la metodología Constellations (Joe Fogarty / Dark Square).
+El método se basa en tres principios:
+1. El gusto es un dato, no un activo. Una sola opinión es una hipótesis; muchas son un patrón.
+2. Los acuerdos, desacuerdos y outliers entre participantes son la señal más valiosa del análisis.
+3. El arquetipo de marca (Carol Pearson/Jung) comprime datos de personalidad: en lugar de listar atributos, un personaje ficticio transmite todo en un instante.
 
-PROMPT_ANALISIS = """Analiza las siguientes respuestas de encuesta de identidad de marca.
+Cuando hay un solo participante, el análisis busca tensiones internas y contradicciones en sus propias respuestas.
+Cuando hay múltiples, compara sistemáticamente sus respuestas pregunta por pregunta.
+Sé directo, sin relleno. Cada sección debe traducirse en decisiones concretas de diseño o comunicación."""
+
+PROMPT_ANALISIS = """Analiza las siguientes respuestas de encuesta de identidad de marca usando la metodología Constellations.
 
 {datos}
 
 ---
 
-Produce un reporte con estas secciones:
+Produce un reporte con estas secciones exactas:
 
-## 1. Propuesta de valor central
-Una sola frase que capture la esencia. Más precisa que lo que dice el participante.
+## 1. Puntos de acuerdo
+{acuerdo_instruccion}
+Lista todos los puntos donde las respuestas convergen. Estos son la base segura sobre la que construir.
 
-## 2. Perfil de audiencia
-Características psicográficas, no demográficas. Qué busca realmente (no lo que dice).
+## 2. Puntos de desacuerdo
+{desacuerdo_instruccion}
+Lista todos los puntos de fricción. Cada desacuerdo es un problema de comunicación interna pendiente.
+Si no se resuelven antes del diseño, aparecerán como inconsistencias en la marca.
 
-## 3. Diferenciación real
-Por qué este proyecto es imposible de reemplazar. El argumento de por qué existe.
+## 3. Opiniones outlier
+{outlier_instruccion}
+Respuestas que no encajan con el consenso. Pueden ser señales de algo importante que el grupo no ve aún,
+o simplemente ruido. Señala cuál es cuál y por qué.
 
-## 4. Tensiones y contradicciones
-Qué puntos entran en conflicto. Dónde hay ambigüedad que genera fricción.
+## 4. Propuesta de valor central
+Una sola frase que capture la esencia. Más precisa y más usable que lo que dicen los participantes.
+Debe emerger de los acuerdos, no de una sola opinión.
 
-## 5. Arquetipo de marca
-Modelo Carol Pearson/Jung. Arquetipo dominante y secundario con citas concretas.
+## 5. Arquetipo de marca (Carol Pearson / Jung)
+Arquetipo dominante y secundario. Explica con citas concretas de las respuestas por qué ese arquetipo,
+especialmente a partir de la respuesta al personaje ficticio (pregunta 16).
+Polisemia: si distintos participantes eligieron personajes distintos, explica qué dice eso sobre la tensión
+de identidad del proyecto.
 
 ## 6. Dirección de tono y voz
-3–5 pautas concretas. Ejemplos de lo que SÍ suena a esto y lo que NO.
+3–5 pautas concretas basadas en los acuerdos de las secciones 1 y 2.
+Un ejemplo de frase que SÍ suena a esto y uno que NO.
 
 ## 7. Keywords visuales para mood board
-20 términos en inglés para buscar imágenes. Específicos, no géneros genéricos.
+20 términos en inglés específicos para buscar imágenes que representen el territorio visual.
+Deben derivarse directamente del arquetipo y los valores acordados, no ser genéricos.
+Incluye también 5 términos "anti" (lo que definitivamente NO es este proyecto visualmente).
 
-## 8. Lo que hay que evitar
-Los 5 errores más probables en la comunicación, dados los patrones emergentes.
+## 8. Preguntas conceptuales para rondas de mood board
+5 preguntas para usar en el mood board tipo Rorschach — el mismo set de imágenes, pregunta distinta cada vez.
+Ejemplo: "¿Cuáles de estas imágenes comunican rigor?", "¿Cuáles parecen comerciales?"
+Las preguntas deben surgir de los desacuerdos y tensiones identificadas arriba.
+
+## 9. Lo que hay que resolver antes de diseñar
+Los 3–5 desacuerdos o tensiones que, si no se resuelven, harán que el diseño quede mal o genere
+fricción con la audiencia. Esto es lo que el equipo debe discutir antes de que el diseñador haga una sola marca.
 """
+
+# Instrucciones dinámicas según número de participantes
+def instrucciones_por_participantes(n):
+    if n == 1:
+        return {
+            "acuerdo_instruccion": "(Participante único: lista las afirmaciones más consistentes y claras en sus respuestas.)",
+            "desacuerdo_instruccion": "(Participante único: identifica las contradicciones internas — respuestas que se contradicen entre sí.)",
+            "outlier_instruccion": "(Participante único: señala las respuestas más inesperadas o que rompen el patrón general de sus otras respuestas.)"
+        }
+    else:
+        return {
+            "acuerdo_instruccion": f"({n} participantes: lista las preguntas donde todos o casi todos respondieron de forma similar.)",
+            "desacuerdo_instruccion": f"({n} participantes: lista las preguntas donde hubo respuestas claramente distintas. Cita quién dijo qué.)",
+            "outlier_instruccion": f"({n} participantes: identifica al participante o respuesta que más difiere del resto. Evalúa si es señal o ruido.)"
+        }
 
 
 def cargar_respuestas(proyecto=None):
@@ -146,7 +184,8 @@ def llamar_gemini(prompt):
 def analizar(modelo="claude", proyecto=None):
     participantes = cargar_respuestas(proyecto)
     datos = formatear_para_prompt(participantes)
-    prompt = PROMPT_ANALISIS.format(datos=datos)
+    instrucciones = instrucciones_por_participantes(len(participantes))
+    prompt = PROMPT_ANALISIS.format(datos=datos, **instrucciones)
 
     print(f"Analizando {len(participantes)} participante(s) con {modelo}...")
 
