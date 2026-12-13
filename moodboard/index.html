@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constellations — Mood Board</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #111; color: #eee; min-height: 100vh; }
+
+  header {
+    padding: 1.5rem 2rem;
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.05em; color: #fff; }
+  header p { font-size: 0.85rem; color: #888; max-width: 500px; }
+
+  .instrucciones {
+    padding: 1rem 2rem;
+    background: #161616;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.85rem;
+    color: #aaa;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .instrucciones span { display: flex; align-items: center; gap: 0.5rem; }
+  .dot-g { width: 14px; height: 14px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .dot-r { width: 14px; height: 14px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .dot-n { width: 14px; height: 14px; border-radius: 50%; background: #555; display: inline-block; }
+
+  .pregunta-bar {
+    padding: 0.75rem 2rem;
+    background: #1e1e1e;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pregunta-bar label { font-size: 0.8rem; color: #888; }
+  .pregunta-bar input {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: #eee;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: 200px;
+    max-width: 500px;
+  }
+  .pregunta-bar input:focus { outline: none; border-color: #666; }
+
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1e1e1e;
+    border: 2px solid transparent;
+    transition: border-color 0.15s, transform 0.1s;
+    aspect-ratio: 1;
+    user-select: none;
+  }
+  .card:hover { transform: scale(1.02); }
+  .card.like   { border-color: #22c55e; }
+  .card.dislike{ border-color: #ef4444; }
+
+  .card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .card-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0.4rem 0.6rem;
+    background: rgba(0,0,0,0.7);
+    font-size: 0.72rem;
+    color: #ccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .card.like   .badge { background: #22c55e; opacity: 1; }
+  .card.dislike .badge { background: #ef4444; opacity: 1; }
+
+  /* drop zone */
+  #dropzone {
+    margin: 0 2rem 1rem;
+    border: 2px dashed #333;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    color: #555;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  #dropzone:hover, #dropzone.dragover { border-color: #666; color: #aaa; }
+  #dropzone input { display: none; }
+
+  footer {
+    padding: 1.5rem 2rem;
+    background: #1a1a1a;
+    border-top: 1px solid #333;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats { display: flex; gap: 1.5rem; font-size: 0.85rem; }
+  .stats span { color: #888; }
+  .stats strong { color: #eee; }
+
+  button {
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .btn-export { background: #22c55e; color: #000; }
+  .btn-export:hover { background: #16a34a; }
+  .btn-clear { background: #2a2a2a; color: #aaa; }
+  .btn-clear:hover { background: #333; color: #eee; }
+
+  /* panel de resultados */
+  #resultado {
+    display: none;
+    margin: 0 2rem 2rem;
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid #333;
+  }
+  #resultado h2 { font-size: 1rem; margin-bottom: 1rem; color: #fff; }
+  #resultado pre {
+    background: #111;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #aaa;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #444;
+  }
+  .empty-state p { margin-bottom: 0.5rem; }
+  .empty-state .hint { font-size: 0.8rem; color: #333; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>✦ Constellations — Mood Board</h1>
+    <p>Haz clic en cada imagen: una vez = ✓ me gusta (verde), dos veces = ✗ no me gusta (rojo), tres veces = neutral.</p>
+  </div>
+</header>
+
+<div class="instrucciones">
+  <span><span class="dot-g"></span> Me gusta</span>
+  <span><span class="dot-r"></span> No me gusta</span>
+  <span><span class="dot-n"></span> Sin votar</span>
+  <span style="margin-left:auto; color:#555;">Arrastra imágenes o haz clic abajo para añadirlas ↓</span>
+</div>
+
+<div class="pregunta-bar">
+  <label>Pregunta / concepto que estás testeando:</label>
+  <input type="text" id="pregunta" placeholder='Ej: "¿Qué imagen representa mejor a Vedalearn?"  o  "¿Qué te parece edgy?"'>
+</div>
+
+<div id="dropzone" onclick="document.getElementById('fileInput').click()">
+  <input type="file" id="fileInput" accept="image/*" multiple onchange="cargarArchivos(this.files)">
+  <p>📂 Haz clic aquí o arrastra imágenes para añadirlas al tablero</p>
+  <p class="hint">JPG, PNG, WEBP — las imágenes no se suben a ningún servidor, todo es local</p>
+</div>
+
+<div id="grid">
+  <div class="empty-state">
+    <p>El tablero está vacío.</p>
+    <p class="hint">Añade imágenes usando el área de arriba para empezar a votar.</p>
+  </div>
+</div>
+
+<div id="resultado"></div>
+
+<footer>
+  <div class="stats">
+    <span>Total: <strong id="stat-total">0</strong></span>
+    <span>✓ Gusta: <strong id="stat-like" style="color:#22c55e">0</strong></span>
+    <span>✗ No gusta: <strong id="stat-dislike" style="color:#ef4444">0</strong></span>
+    <span>Sin votar: <strong id="stat-none">0</strong></span>
+  </div>
+  <div style="display:flex; gap:0.75rem;">
+    <button class="btn-clear" onclick="limpiarVotos()">Limpiar votos</button>
+    <button class="btn-export" onclick="exportar()">Exportar resultados →</button>
+  </div>
+</footer>
+
+<script>
+  // imágenes precargadas desde imagenes/
+  const PRECARGADAS = [
+    "01-templo.jpg","02-manuscrito.jpg","03-minimalista.jpg",
+    "04-naranja-india.jpg","05-meditacion.jpg","06-geometria.jpg",
+    "07-biblioteca.jpg","08-naturaleza.jpg","09-dorado.jpg",
+    "10-oscuro.jpg","11-tipografia.jpg","12-flor.jpg",
+    "13-piedra.jpg","14-festivo.jpg","15-tierra.jpg",
+    "16-talla.jpg","17-zen.jpg","18-libro.jpg",
+    "19-luz.jpg","20-patron.jpg"
+  ];
+
+  // estado: { filename, estado: 'none'|'like'|'dislike', src }
+  let imagenes = PRECARGADAS.map(f => ({ filename: f, estado: 'none', src: 'imagenes/' + f }));
+
+  const grid = document.getElementById('grid');
+  const dropzone = document.getElementById('dropzone');
+
+  // cargar imágenes precargadas al arrancar
+  renderGrid();
+
+  // drag & drop en el dropzone
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    cargarArchivos(e.dataTransfer.files);
+  });
+
+  function cargarArchivos(files) {
+    Array.from(files).forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        imagenes.push({ filename: file.name, estado: 'none', src: e.target.result });
+        renderGrid();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderGrid() {
+    if (imagenes.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><p>El tablero está vacío.</p><p class="hint">Añade imágenes usando el área de arriba.</p></div>`;
+      actualizarStats();
+      return;
+    }
+    grid.innerHTML = '';
+    imagenes.forEach((img, i) => {
+      const card = document.createElement('div');
+      card.className = 'card' + (img.estado !== 'none' ? ' ' + img.estado : '');
+      card.innerHTML = `
+        <img src="${img.src}" alt="${img.filename}" loading="lazy">
+        <div class="card-label">${img.filename}</div>
+        <div class="badge">${img.estado === 'like' ? '✓' : img.estado === 'dislike' ? '✗' : ''}</div>
+      `;
+      card.addEventListener('click', () => votar(i));
+      grid.appendChild(card);
+    });
+    actualizarStats();
+  }
+
+  function votar(i) {
+    const ciclo = { none: 'like', like: 'dislike', dislike: 'none' };
+    imagenes[i].estado = ciclo[imagenes[i].estado];
+    renderGrid();
+  }
+
+  function actualizarStats() {
+    document.getElementById('stat-total').textContent = imagenes.length;
+    document.getElementById('stat-like').textContent = imagenes.filter(x => x.estado === 'like').length;
+    document.getElementById('stat-dislike').textContent = imagenes.filter(x => x.estado === 'dislike').length;
+    document.getElementById('stat-none').textContent = imagenes.filter(x => x.estado === 'none').length;
+  }
+
+  function limpiarVotos() {
+    imagenes.forEach(img => img.estado = 'none');
+    renderGrid();
+  }
+
+  function exportar() {
+    const pregunta = document.getElementById('pregunta').value.trim();
+    const resultado = {
+      pregunta: pregunta || '(sin pregunta definida)',
+      fecha: new Date().toISOString().slice(0, 10),
+      participante: prompt('Tu nombre (para identificar este voto):', 'Jaganat') || 'anónimo',
+      resumen: {
+        total: imagenes.length,
+        gusta: imagenes.filter(x => x.estado === 'like').length,
+        no_gusta: imagenes.filter(x => x.estado === 'dislike').length,
+        sin_votar: imagenes.filter(x => x.estado === 'none').length,
+      },
+      votos: imagenes.map(img => ({
+        imagen: img.filename,
+        voto: img.estado
+      }))
+    };
+
+    // mostrar en pantalla
+    const div = document.getElementById('resultado');
+    div.style.display = 'block';
+    div.innerHTML = `
+      <h2>Resultados — "${resultado.pregunta}"</h2>
+      <pre>${JSON.stringify(resultado, null, 2)}</pre>
+      <button class="btn-export" style="margin-top:1rem" onclick="descargarJSON()">⬇ Descargar JSON</button>
+    `;
+    div.scrollIntoView({ behavior: 'smooth' });
+
+    // guardar para descarga
+    window._ultimoResultado = resultado;
+  }
+
+  function descargarJSON() {
+    const data = window._ultimoResultado;
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `voto-${data.participante}-${data.fecha}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

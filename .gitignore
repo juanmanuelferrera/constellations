@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+
+# respuestas personales — no públicas
+encuesta/respuestas/
+datos/
+
+# imágenes descargadas — el usuario las pone localmente
+moodboard/imagenes/
