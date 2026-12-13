@@ -162,7 +162,7 @@ def llamar_claude(prompt):
     import anthropic
     client = anthropic.Anthropic()
     msg = client.messages.create(
-        model="claude-opus-4-5",
+        model="claude-opus-5-5",
         max_tokens=4096,
         system=PROMPT_SISTEMA,
         messages=[{"role": "user", "content": prompt}]

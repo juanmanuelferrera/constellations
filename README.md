@@ -113,15 +113,20 @@ The report goes to `datos/analisis-<name>-<model>-<date>.md` and includes:
 
 Versión online (sin instalar nada): https://claude.ai/artifact/MegAvjxA9Mc1qbwXKcPPAy
 
-Versión local:
-1. Put images in `moodboard/imagenes/` (JPG, PNG, WEBP)
+Online, votes are also saved in the artifact itself, so Claude can read them directly.
+
+Local version:
+1. Put 20 images in `moodboard/imagenes/` named `img-01.jpg` … `img-20.jpg`
 2. Open `moodboard/index.html` in a browser — no server, fully offline
 3. Enter your name
 4. 25 rounds load automatically, each with a different conceptual question
-5. Vote each image per round (click once = like, twice = dislike, three times = neutral)
-6. Click "+ Nueva ronda →" to advance to the next round
-7. At the end click "Exportar todo ↓" → saves all rounds in one JSON file
-8. Each participant exports their own file; compare results across participants
+5. Per image: click once = fits the question, twice = doesn't fit, three times = unmarked
+6. "Siguiente →" / "← Anterior" (or the arrow keys) move between rounds; the numbered circles jump to any round
+7. Progress is saved in the browser: closing or reloading the page loses nothing
+8. "Guardar resultados ↓" downloads one JSON file with every round
+9. Each participant saves their own file; compare results across participants
+
+Images show only a number, never a file name, so the name can't steer the vote.
 
 ---
 
